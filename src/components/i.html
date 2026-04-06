@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Eros | Sex Shop Creative — Passionate Nights Guaranteed</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FFFFFF;
+      color: #1a1a1a;
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    /* presale chat badge (floating) */
+    .presale-chat {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #1e1a18;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 40px;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      cursor: pointer;
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+    .presale-chat i {
+      font-size: 18px;
+    }
+
+    /* header */
+    .top-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 20;
+      padding: 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+    }
+    .logo h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 26px;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      font-weight: 300;
+    }
+    .nav-icons {
+      display: flex;
+      gap: 28px;
+      color: white;
+    }
+    .nav-icons i {
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      height: 100vh;
+      min-height: 780px;
+      background: linear-gradient(135deg, #1a1110 0%, #2b1f1c 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+   .hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.pexels.com/photos/6763430/pexels-photo-6763430.jpeg');
+  background-size: cover;      /* full screen cover */
+  background-position: center; /* center me align */
+  background-repeat: no-repeat; /* repeat band */
+  pointer-events: none;
+}
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero-sub {
+      font-size: 14px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      background: rgba(255,255,240,0.1);
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 40px;
+      margin-bottom: 30px;
+      font-weight: 400;
+    }
+    .hero-content h1 {
+      font-size: 5rem;
+      font-weight: 500;
+      font-family: 'Playfair Display', serif;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+    .hero-scroll {
+      margin-top: 60px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255,255,255,0.4);
+      padding-bottom: 6px;
+    }
+
+    /* section titles */
+    .section {
+      padding: 90px 0 70px;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+    .section-title h3 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 14px;
+    }
+    .section-title p {
+      color: #6b5a54;
+      font-size: 0.95rem;
+    }
+
+    /* products grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 35px;
+    }
+    .product-card {
+      text-align: center;
+    }
+    .product-img {
+      background: #faf3ef;
+      border-radius: 28px;
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      transition: 0.2s;
+    }
+   .product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+    .product-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 12px 0 6px;
+    }
+    .price {
+      font-weight: 500;
+      color: #aa5a43;
+      margin-bottom: 12px;
+    }
+    .btn-sm {
+      background: transparent;
+      border: 1px solid #ddd0c8;
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    /* big marquee / bg text section */
+    .bg-text-row {
+      background: #fcf8f5;
+      padding: 45px 0;
+      text-align: center;
+      font-size: 5vw;
+      font-weight: 500;
+      font-family: 'Playfair Display', serif;
+      color: #e7dfda;
+      letter-spacing: 4px;
+      white-space: nowrap;
+      overflow-x: auto;
+      border-top: 1px solid #f0e4de;
+      border-bottom: 1px solid #f0e4de;
+    }
+
+    /* categories (for couples & singles) */
+    .dual-block {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+      margin: 60px 0;
+    }
+    .dual-text {
+      flex: 1;
+    }
+    .dual-text h2 {
+      font-size: 2.4rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      margin: 20px 0;
+    }
+    .btn-dark {
+      background: #1f1917;
+      color: white;
+      border: none;
+      padding: 12px 34px;
+      border-radius: 40px;
+      font-weight: 500;
+      margin-top: 20px;
+      display: inline-block;
+    }
+
+    /* FAQ and about combined */
+    .faq-about-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 60px;
+      margin: 80px 0;
+    }
+    .faq-col, .about-col {
+      flex: 1;
+    }
+    .faq-item {
+      border-bottom: 1px solid #ece1db;
+      padding: 18px 0;
+    }
+    .faq-question {
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: 0.3s;
+      color: #5e4a41;
+      font-size: 0.9rem;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 100px;
+      margin-top: 10px;
+    }
+
+    /* icons row */
+    .icons-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      text-align: center;
+      margin: 70px 0 40px;
+    }
+    .icon-card {
+      flex: 1;
+      min-width: 160px;
+    }
+    .icon-card i {
+      font-size: 2rem;
+      color: #aa5a43;
+      margin-bottom: 18px;
+    }
+    .icon-card h4 {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .icon-card p {
+      font-size: 0.8rem;
+      color: #6b5a54;
+    }
+
+    /* instagram + blog section */
+    .insta-feed {
+      background: #fefaf7;
+      padding: 60px 0;
+      text-align: center;
+    }
+    .insta-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+      margin-top: 35px;
+    }
+    .insta-item {
+      background: #e9dbd4;
+      border-radius: 20px;
+      aspect-ratio: 1/1;
+      display: flex;
+       overflow: hidden;
+  position: relative;
+  cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #7a5c50;
+    }
+.insta-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+    .blog-row {
+      display: flex;
+      gap: 40px;
+      margin: 70px 0;
+    }
+    .blog-col {
+      flex: 1;
+    }
+    .blog-card {
+      margin-bottom: 40px;
+    }
+    .blog-img img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+    .blog-meta {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #aa5a43;
+      margin: 15px 0 8px;
+    }
+
+    /* footer */
+    .footer {
+      background: #12100f;
+      color: #bcaba3;
+      padding: 70px 0 40px;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 50px;
+    }
+    .footer-col h4 {
+      color: #f0dfd8;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .footer-col a {
+      display: block;
+      color: #bcaba3;
+      text-decoration: none;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 60px;
+      font-size: 0.7rem;
+      border-top: 1px solid #29211e;
+      padding-top: 30px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-content h1 { font-size: 3rem; }
+      .insta-grid { grid-template-columns: repeat(3,1fr); }
+      .container { padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="presale-chat">
+  <i class="fas fa-comment-dots"></i> Presale Chat
+</div>
+
+<header class="top-header">
+  <div class="logo"><h2>EROS<span> creative</span></h2></div>
+  <div class="nav-icons">
+    <i class="fas fa-search"></i>
+    <i class="far fa-heart"></i>
+    <i class="fas fa-shopping-bag"></i>
+  </div>
+</header>
+
+<!-- Hero Section with text from screenshot -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-sub">PASSIONATE NIGHTS GUARANTEED</div>
+    <h1>JOYFUL NIGHT FUN</h1>
+    <div class="hero-scroll">
+      <span>SCROLL DOWN</span>
+      <i class="fas fa-arrow-down"></i>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDING THIS WEEK -->
+<div class="container section">
+  <div class="section-title">
+    <h3>TRENDING THIS WEEK</h3>
+    <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
+  </div>
+
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg" alt="product">
+      </div>
+      <div class="product-title">PREMIUM ACCESSORY</div>
+      <div class="price">$40.00</div>
+      <button class="btn-sm">Buy now</button>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.pexels.com/photos/6311392/pexels-photo-6311392.jpeg" alt="product">
+      </div>
+      <div class="product-title">MODERN DESIGN</div>
+      <div class="price">$74.00 – $78.00</div>
+      <button class="btn-sm">Select Options</button>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg" alt="product">
+      </div>
+      <div class="product-title">CLASSIC ITEM</div>
+      <div class="price">$55.00</div>
+      <button class="btn-sm">Buy now</button>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.pexels.com/photos/19090/pexels-photo.jpg" alt="product">
+      </div>
+      <div class="product-title">DOUBLE STYLE</div>
+      <div class="price">$64.00</div>
+      <button class="btn-sm">Buy now</button>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        <img src="https://images.pexels.com/photos/267320/pexels-photo-267320.jpeg" alt="product">
+      </div>
+      <div class="product-title">SOLO PREMIUM</div>
+      <div class="price">$94.00</div>
+      <button class="btn-sm">Buy now</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- PLEASURE GOODS STORE marquee-like -->
+<div class="bg-text-row">
+  <span>✦ PLEASURE GOODS STORE ✦ PLEASURE GOODS STORE ✦</span>
+</div>
+
+<!-- For couples & singles + newsletter combo -->
+<div class="container">
+  <div class="dual-block">
+    <div class="dual-text">
+      <span style="font-size: 0.8rem; letter-spacing: 2px;">FOR COUPLES & SINGLES</span>
+      <h2>BEDROOM ADVENTURES:<br>SEX TOYS FOR EXPLORING YOUR DESIRES</h2>
+      <a href="#" class="btn-dark">VIEW DETAILS</a>
+    </div>
+    <div style="flex:1; background:#f7efea; border-radius: 32px; padding: 40px; text-align:center;">
+      <i class="fas fa-envelope" style="font-size: 2rem; color:#aa5a43;"></i>
+      <h4 style="margin: 16px 0;">Newsletter</h4>
+      <input type="email" placeholder="Enter Your Email Address" style="width:100%; padding:14px; border-radius:60px; border:1px solid #ddd; margin:12px 0;">
+      <button style="background:#1f1917; color:white; border:none; padding:12px 24px; border-radius:40px; width:100%;">SUBSCRIBE</button>
+      <label style="display:block; margin-top:14px; font-size:12px;"><input type="checkbox"> I agree to the Privacy Policy.</label>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTIONS & ANSWERS + About area combined -->
+<div class="container faq-about-wrap">
+  <div class="faq-col">
+    <h3 style="font-size: 1.8rem; font-family:'Playfair Display';">QUESTIONS & ANSWERS</h3>
+    <p style="margin-bottom: 28px; color:#aa5a43;">FEEL FREE TO ASK ANY QUESTIONS YOU HAVE</p>
+    <div class="faq-item active">
+      <div class="faq-question">CAN I GET A PRIVACY GUARANTEE? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">DO YOU OFFER DISCOUNTS? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Yes, seasonal offers and first-time buyer discount — subscribe to get updates.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">CAN I GET AN ONLINE CONSULTATION? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Absolutely. Our intimacy experts are available via chat or video call.</div>
+    </div>
+  </div>
+  <div class="about-col">
+    <div style="background:#FCF7F4; padding: 32px; border-radius: 32px;">
+      <h3 style="font-size: 1.8rem; font-family:'Playfair Display';">WELCOME TO EROS</h3>
+      <h4 style="margin: 20px 0 12px;">ABOUT US</h4>
+      <p>Aliquam eu nibh eros. Vestibulum ac orci convallis ante semper vestibulum ut quis sapien. Sed vitae enim enim. Quisque finibus, lorem ut posuere rhoncus, odio sapien rutrum diam, sed convallis felis tellus sit amet dui. Etiam vel est diam.</p>
+      <p style="margin-top: 16px;">Nunc in pharetra arcu. Aliquam a metus leo. Phasellus purus enim, egestas sed ullamcorper vel.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ICONS ROW Premium Quality / Discreet Shipping / Expert Support / Secure Calls -->
+<div class="container icons-row">
+  <div class="icon-card"><i class="fas fa-gem"></i><h4>PREMIUM QUALITY</h4><p>Sed ut perspiciatis unde omnis iste natus error sit</p></div>
+  <div class="icon-card"><i class="fas fa-box"></i><h4>DISCREET SHIPPING</h4><p>Sed ut perspiciatis unde omnis iste natus error sit</p></div>
+  <div class="icon-card"><i class="fas fa-headset"></i><h4>EXPERT SUPPORT</h4><p>Sed ut perspiciatis unde omnis iste natus error sit</p></div>
+  <div class="icon-card"><i class="fas fa-lock"></i><h4>SECURE CALLS</h4><p>Sed ut perspiciatis unde omnis iste natus error sit</p></div>
+</div>
+
+<!-- PLEASURE GOODS STORE (second decorative line) -->
+<div class="bg-text-row" style="background:#faf5f2; margin: 10px 0;">
+  <span>⚡ PLEASURE GOODS STORE ⚡ PLEASURE GOODS STORE ⚡</span>
+</div>
+
+<!-- FOLLOW US ON INSTAGRAM + feed -->
+<div class="insta-feed">
+  <div class="container">
+    <div class="section-title">
+      <h3>FOLLOW US ON INSTAGRAM</h3>
+      <p>@eros_creative</p>
+    </div>
+
+    <div class="insta-grid">
+      <div class="insta-item">
+        <img src="https://images.pexels.com/photos/6311392/pexels-photo-6311392.jpeg" alt="insta">
+      </div>
+      <div class="insta-item">
+        <img src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg" alt="insta">
+      </div>
+      <div class="insta-item">
+        <img src="https://images.pexels.com/photos/267320/pexels-photo-267320.jpeg" alt="insta">
+      </div>
+      <div class="insta-item">
+        <img src="https://images.pexels.com/photos/19090/pexels-photo.jpg" alt="insta">
+      </div>
+      <div class="insta-item">
+        <img src="https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg" alt="insta">
+      </div>
+      <div class="insta-item">
+        <img src="https://images.pexels.com/photos/6311387/pexels-photo-6311387.jpeg" alt="insta">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BLOG section: CHECK OUR RECENT ARTICLES + 2 posts -->
+<div class="container">
+  <div class="section-title" style="margin-bottom: 30px;">
+    <h3>BLOG</h3>
+    <p>CHECK OUR RECENT ARTICLES</p>
+  </div>
+
+  <div class="blog-row">
+
+    <div class="blog-col">
+      <div class="blog-card">
+        <div class="blog-img">
+          <img src="https://images.pexels.com/photos/6311392/pexels-photo-6311392.jpeg" alt="blog">
+        </div>
+        <div class="blog-meta">STORE — May 21, 2024</div>
+        <h4>BOOST YOUR CONFIDENCE: STYLE FOR EVERY BODY TYPE</h4>
+      </div>
+    </div>
+
+    <div class="blog-col">
+      <div class="blog-card">
+        <div class="blog-img">
+          <img src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg" alt="blog">
+        </div>
+        <div class="blog-meta">STORE — May 21, 2024</div>
+        <h4>MODERN LIFESTYLE: ESSENTIALS FOR YOUR DAILY ROUTINE</h4>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin: 20px 0 60px;">
+    <p style="color:#7f6259;">
+      Adipiscing elit, sed do euismod tempor incidunt ut labore et dolore magna aliqua.
+    </p>
+  </div>
+</div>
+
+<!-- FOOTER same as screenshot: OFFICE / LINKS / SOCIALS / NEWSLETTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <h4>OFFICE</h4>
+      <p>Germany —<br>785 15th Street, Office 478,<br>Berlin, De 81566</p>
+      <p style="margin-top: 12px;"><a href="mailto:info@email.com" style="color:#bcaba3;">info@email.com</a></p>
+      <p><strong>+1 840 841 2569</strong></p>
+    </div>
+    <div class="footer-col">
+      <h4>LINKS</h4>
+      <a href="#">Home</a>
+      <a href="#">Services</a>
+      <a href="#">About Us</a>
+      <a href="#">Shop</a>
+      <a href="#">Contacts</a>
+    </div>
+    <div class="footer-col">
+      <h4>SOCIALS</h4>
+      <a href="#">Facebook</a>
+      <a href="#">Twitter</a>
+      <a href="#">Dribbble</a>
+      <a href="#">Instagram</a>
+    </div>
+    <div class="footer-col">
+      <h4>NEWSLETTER</h4>
+      <input type="email" placeholder="Enter Your Email Address" style="background:#2a2220; border:none; padding:12px; border-radius:40px; width:100%; color:white; margin-bottom:12px;">
+      <button style="background:#aa5a43; border:none; padding:10px 20px; border-radius:40px; color:white; width:100%;">Subscribe</button>
+      <label style="display:block; margin-top:12px; font-size:11px;"><input type="checkbox"> I agree to the Privacy Policy.</label>
+    </div>
+  </div>
+  <div class="copyright">
+    ThemeREX © 2026. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  // FAQ toggles
+  const faqs = document.querySelectorAll('.faq-item');
+  faqs.forEach(faq => {
+    const q = faq.querySelector('.faq-question');
+    q.addEventListener('click', () => {
+      const isActive = faq.classList.contains('active');
+      faqs.forEach(f => f.classList.remove('active'));
+      if (!isActive) faq.classList.add('active');
+    });
+  });
+
+  // presale chat alert
+  document.querySelector('.presale-chat')?.addEventListener('click', () => alert('💬 Chat with our pleasure experts — we reply within minutes.'));
+  // newsletter subscribe (demo)
+  const subsBtn = document.querySelector('.dual-block button');
+  if(subsBtn) subsBtn.addEventListener('click', () => alert('✨ Thanks for subscribing! Stay tuned for sensual updates.'));
+  const footerSub = document.querySelector('.footer-col button');
+  if(footerSub) footerSub.addEventListener('click', () => alert('📬 Newsletter subscription saved.'));
+  // product buttons demo
+  document.querySelectorAll('.btn-sm').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      alert('🛍️ Item added to cart (demo). Continue exploring!');
+    });
+  });
+  // scroll down
+  document.querySelector('.hero-scroll')?.addEventListener('click', () => {
+    window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
